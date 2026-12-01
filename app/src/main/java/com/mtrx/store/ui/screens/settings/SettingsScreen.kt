@@ -207,13 +207,13 @@ fun SettingsScreen(
                         color = Color.White
                     )
                     Text(
-                        text = "Version 1.0.0 • Build 1 • Target SDK 35 (Android 15)",
+                        text = "Version 1.0.4 • Build 4 • Target SDK 36 (Android 16)",
                         style = MaterialTheme.typography.bodySmall,
                         color = MtrxGold
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Developed by MTRX Tech (Marapathran Groups). A custom independent app marketplace engineered with Kotlin, Jetpack Compose, Material 3, Room, OkHttp, and PackageInstaller.",
+                        text = "MTRX Store v1.0.4 is the official digital store by MTRX TECH (A TECH DIVISION OF MARAPATHRAN GROUPS), designed to provide a simple and convenient platform to explore, discover, and access MTRX products, applications, and services. Built with a clean interface and user-friendly experience, it brings the growing MTRX ecosystem together in one place",
                         style = MaterialTheme.typography.bodySmall,
                         color = TextSecondaryDark,
                         lineHeight = 18.sp
