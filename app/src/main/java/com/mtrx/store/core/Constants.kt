@@ -2,7 +2,7 @@ package com.mtrx.store.core
 
 object Constants {
     // Configurable default catalog raw URL
-    const val DEFAULT_CATALOG_URL = "https://description-inline-unsubscribe-two.trycloudflare.com/api/db/MTRX-STORE_catalog"
+    const val DEFAULT_CATALOG_URL = "https://description-inline-unsubscribe-two.trycloudflare.com/api/MTRX-STORE/catalog"
 
     // Network timeouts in seconds
     const val NETWORK_TIMEOUT_SECONDS = 30L
