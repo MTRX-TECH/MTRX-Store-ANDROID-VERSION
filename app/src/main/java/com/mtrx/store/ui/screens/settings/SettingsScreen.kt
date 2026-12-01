@@ -131,62 +131,7 @@ fun SettingsScreen(
                 }
             }
 
-            // Catalog Backend URL Setting
-            item {
-                Spacer(modifier = Modifier.height(14.dp))
-                SectionCard(
-                    title = "App Catalog Backend",
-                    icon = Icons.Default.Language
-                ) {
-                    Text(
-                        text = "Direct raw JSON URL for app discovery. Hosted on GitHub with zero server dependencies.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextSecondaryDark,
-                        lineHeight = 18.sp
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    OutlinedTextField(
-                        value = catalogUrlInput,
-                        onValueChange = { catalogUrlInput = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
-                        singleLine = false,
-                        maxLines = 3,
-                        colors = TextFieldDefaults.colors(
-                            focusedContainerColor = MaterialTheme.colorScheme.background,
-                            unfocusedContainerColor = MaterialTheme.colorScheme.background,
-                            focusedIndicatorColor = MtrxGold,
-                            unfocusedIndicatorColor = MtrxDarkBorder,
-                            focusedTextColor = Color.White,
-                            unfocusedTextColor = Color.White
-                        )
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(modifier = Modifier.fillMaxWidth()) {
-                        Button(
-                            onClick = {
-                                viewModel.setCatalogUrl(catalogUrlInput)
-                                Toast.makeText(context, "Catalog URL updated & reloaded", Toast.LENGTH_SHORT).show()
-                            },
-                            colors = ButtonDefaults.buttonColors(containerColor = MtrxGold),
-                            shape = RoundedCornerShape(20.dp)
-                        ) {
-                            Text(text = "Save & Reload", color = Color.Black, fontWeight = FontWeight.Bold)
-                        }
-                        Spacer(modifier = Modifier.width(8.dp))
-                        OutlinedButton(
-                            onClick = {
-                                viewModel.resetCatalogUrlToDefault()
-                                Toast.makeText(context, "Reset to default GitHub URL", Toast.LENGTH_SHORT).show()
-                            },
-                            shape = RoundedCornerShape(20.dp),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, MtrxDarkBorder)
-                        ) {
-                            Text(text = "Reset Default", color = Color.White)
-                        }
-                    }
-                }
-            }
+
 
             // Background Updates Interval
             item {
