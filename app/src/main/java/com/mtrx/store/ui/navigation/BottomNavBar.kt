@@ -64,7 +64,7 @@ fun BottomNavBar(
             title = "Updates",
             selectedIcon = Icons.Filled.Download,
             unselectedIcon = Icons.Outlined.Download,
-            badgeCount = if (updatesCount > 0) updatesCount else 2
+            badgeCount = updatesCount
         ),
         NavigationItem(
             route = Screen.MyApps.route,

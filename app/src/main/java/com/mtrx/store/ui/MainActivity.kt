@@ -164,7 +164,7 @@ fun MainAppScaffold(
             }
 
             composable(Screen.Settings.route) {
-                SettingsScreen()
+                SettingsScreen(onBack = { navController.popBackStack() })
             }
 
             composable(
