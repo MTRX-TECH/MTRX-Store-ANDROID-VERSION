@@ -1,8 +1,11 @@
 package com.mtrx.store.core
 
 object Constants {
-    // Configurable default catalog raw URL
-    const val DEFAULT_CATALOG_URL = "https://description-inline-unsubscribe-two.trycloudflare.com/api/MTRX-STORE/catalog"
+    // Stable GitHub raw URLs (no hardcoded trycloudflare URL)
+    const val GITHUB_ENDPOINT_URL = "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/endpoint.json"
+    const val GITHUB_CATALOG_URL = "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog.json"
+    const val SERVER_CATALOG_PATH = "/api/MTRX-STORE/catalog"
+    const val DEFAULT_CATALOG_URL = GITHUB_CATALOG_URL
 
     // Network timeouts in seconds
     const val NETWORK_TIMEOUT_SECONDS = 30L

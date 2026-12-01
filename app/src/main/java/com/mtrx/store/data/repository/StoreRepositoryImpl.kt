@@ -100,9 +100,7 @@ class StoreRepositoryImpl @Inject constructor(
     }
 
     override suspend fun syncCatalog(): Resource<Unit> = withContext(Dispatchers.IO) {
-        val catalogUrl = settingsDataStore.catalogUrl.first()
-
-        // 1. Immediately ensure database is populated from bundled local catalog if empty
+        // Ensure database is populated from bundled local catalog if empty
         try {
             val currentCount = appDao.getAllApps().first().size
             if (currentCount == 0) {
@@ -113,22 +111,66 @@ class StoreRepositoryImpl @Inject constructor(
             }
         } catch (_: Exception) {}
 
-        // 2. Fetch remote catalog with a strict 3.5-second timeout so response is always < 5 seconds
-        try {
-            val remoteDtos = kotlinx.coroutines.withTimeoutOrNull(3500L) {
-                apiService.getCatalog(catalogUrl)
-            }
-            if (remoteDtos != null) {
-                saveCatalogDtos(remoteDtos)
+        // (a) Try last known good server URL
+        val lastKnownUrl = settingsDataStore.catalogUrl.first()
+        if (lastKnownUrl.isNotBlank() && lastKnownUrl != com.mtrx.store.core.Constants.GITHUB_CATALOG_URL) {
+            val dtos = tryFetchCatalog(lastKnownUrl)
+            if (dtos != null) {
+                saveCatalogDtos(dtos)
                 settingsDataStore.recordUpdateCheckTimestamp()
-                Resource.Success(Unit)
-            } else {
-                refreshInstalledStatus()
-                Resource.Success(Unit)
+                return@withContext Resource.Success(Unit)
             }
-        } catch (e: Exception) {
-            refreshInstalledStatus()
-            Resource.Success(Unit)
+        }
+
+        // (b) Resolve fresh server URL from GitHub endpoint.json
+        val resolvedServerUrl = tryResolveEndpointFromGitHub()
+        if (resolvedServerUrl != null) {
+            val fullCatalogUrl = resolvedServerUrl.trimEnd('/') + com.mtrx.store.core.Constants.SERVER_CATALOG_PATH
+            val dtos = tryFetchCatalog(fullCatalogUrl)
+            if (dtos != null) {
+                settingsDataStore.setCatalogUrl(fullCatalogUrl)
+                saveCatalogDtos(dtos)
+                settingsDataStore.recordUpdateCheckTimestamp()
+                return@withContext Resource.Success(Unit)
+            }
+        }
+
+        // (c) Fallback to GitHub raw catalog.json
+        val githubDtos = tryFetchCatalog(com.mtrx.store.core.Constants.GITHUB_CATALOG_URL)
+        if (githubDtos != null) {
+            saveCatalogDtos(githubDtos)
+            settingsDataStore.recordUpdateCheckTimestamp()
+            return@withContext Resource.Success(Unit)
+        }
+
+        // (d) Offline mode: keep verified on-disk Room cache
+        refreshInstalledStatus()
+        Resource.Success(Unit)
+    }
+
+    private suspend fun tryFetchCatalog(url: String): List<AppDto>? {
+        return try {
+            kotlinx.coroutines.withTimeoutOrNull(4500L) {
+                apiService.getCatalog(url)
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private suspend fun tryResolveEndpointFromGitHub(): String? {
+        return try {
+            kotlinx.coroutines.withTimeoutOrNull(4500L) {
+                val raw = apiService.getRaw(com.mtrx.store.core.Constants.GITHUB_ENDPOINT_URL).string()
+                val envelope = org.json.JSONObject(raw)
+                val payloadStr = envelope.optString("payload", "")
+                if (payloadStr.isNotEmpty()) {
+                    val payload = org.json.JSONObject(payloadStr)
+                    payload.optString("server", "").takeIf { it.startsWith("https://") }
+                } else null
+            }
+        } catch (_: Exception) {
+            null
         }
     }
 
