@@ -6,6 +6,7 @@ object Constants {
     const val GITHUB_CATALOG_URL = "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog.json"
     const val SERVER_CATALOG_PATH = "/api/MTRX-STORE/catalog"
     const val DEFAULT_CATALOG_URL = GITHUB_CATALOG_URL
+    const val CATALOG_PUBLIC_KEY_B64 = "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEQS4WBmL2IY8Jogm81pdMsHUrTlWGpm73dG/+gizVaHeQ33sasyrwu+ZnejapCgHTNcw+HJoFTkWYODHcpa0NJA=="
 
     // Network timeouts in seconds
     const val NETWORK_TIMEOUT_SECONDS = 30L
