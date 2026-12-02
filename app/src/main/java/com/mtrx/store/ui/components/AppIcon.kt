@@ -48,16 +48,19 @@ fun AppIcon(
             .clip(RoundedCornerShape(cornerRadius))
             .background(Color(0xFF161720))
     ) {
-        if (bundledRes != null) {
-            Image(
-                painter = painterResource(id = bundledRes),
-                contentDescription = contentDescription,
-                modifier = Modifier.matchParentSize(),
-                contentScale = contentScale
-            )
-        } else {
+        if (!iconUrl.isNullOrBlank()) {
+            val fallbackPainter = bundledRes?.let { painterResource(id = it) }
             AsyncImage(
                 model = iconUrl,
+                contentDescription = contentDescription,
+                modifier = Modifier.matchParentSize(),
+                contentScale = contentScale,
+                error = fallbackPainter,
+                placeholder = fallbackPainter
+            )
+        } else if (bundledRes != null) {
+            Image(
+                painter = painterResource(id = bundledRes),
                 contentDescription = contentDescription,
                 modifier = Modifier.matchParentSize(),
                 contentScale = contentScale
