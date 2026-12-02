@@ -94,8 +94,7 @@ class MtrxStoreApplication : Application(), Configuration.Provider, ImageLoaderF
             .build()
 
         val updateRequest = PeriodicWorkRequestBuilder<UpdateCheckWorker>(
-            12, TimeUnit.HOURS,
-            1, TimeUnit.HOURS
+            3, TimeUnit.HOURS
         )
             .setConstraints(constraints)
             .addTag(Constants.WORK_UPDATE_CHECK_TAG)
@@ -103,7 +102,7 @@ class MtrxStoreApplication : Application(), Configuration.Provider, ImageLoaderF
 
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
             Constants.WORK_UPDATE_CHECK_TAG,
-            ExistingPeriodicWorkPolicy.KEEP,
+            ExistingPeriodicWorkPolicy.UPDATE,
             updateRequest
         )
     }

@@ -133,37 +133,7 @@ fun SettingsScreen(
 
 
 
-            // Background Updates Interval
-            item {
-                Spacer(modifier = Modifier.height(14.dp))
-                SectionCard(
-                    title = "Periodic Background Checks",
-                    icon = Icons.Default.Schedule
-                ) {
-                    Text(
-                        text = "WorkManager automatically checks for newer APK versions in the background.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextSecondaryDark
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Row(modifier = Modifier.fillMaxWidth()) {
-                        IntervalChip("6 Hours", uiState.updateIntervalHours == 6L) { viewModel.setUpdateInterval(6L) }
-                        Spacer(modifier = Modifier.width(6.dp))
-                        IntervalChip("12 Hours", uiState.updateIntervalHours == 12L) { viewModel.setUpdateInterval(12L) }
-                        Spacer(modifier = Modifier.width(6.dp))
-                        IntervalChip("24 Hours", uiState.updateIntervalHours == 24L) { viewModel.setUpdateInterval(24L) }
-                    }
-                    if (uiState.lastCheckTimestamp > 0) {
-                        Spacer(modifier = Modifier.height(8.dp))
-                        val formatted = SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault()).format(Date(uiState.lastCheckTimestamp))
-                        Text(
-                            text = "Last checked: $formatted",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MtrxGold
-                        )
-                    }
-                }
-            }
+
 
             // Storage Cache Management
             item {
