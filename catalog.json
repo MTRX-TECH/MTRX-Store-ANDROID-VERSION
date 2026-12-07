@@ -1,7 +1,7 @@
 [
   {
     "packageName": "com.mtrx.office.text",
-    "name": "MTRX Document Studio",
+    "name": "Document Studio",
     "description": "Professional document creation, publishing, and typography system. Built with modern styling, offline air-gapped security, citation formatting, executive briefing templates, and instant PDF export.",
     "shortDescription": "Next-gen typography and document editorial workspace",
     "iconUrl": "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog_assets/icons/document_studio.png",
@@ -12,18 +12,18 @@
       "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog_assets/screenshots/doc_4.png"
     ],
     "category": "Productivity",
-    "versionName": "1.1.0",
-    "versionCode": 2,
-    "apkUrl": "https://github.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/releases/download/v1.1.0/MTRX-Document-Studio-v1.1.0.apk",
-    "sha256": "568197e99d31ca0d350f50f099408c520678a888c07a8afadd1c8dce5641d3fe",
-    "sizeBytes": 48253021,
-    "changelog": "\u2022 Rebuilt in Flutter with preserved Obsidian Gold UI\n\u2022 GitHub catalog sync & SHA-256 verified APK distribution",
+    "versionName": "1.2.0",
+    "versionCode": 3,
+    "apkUrl": "https://github.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/releases/download/v1.2.0/Document-Studio-v1.2.0.apk",
+    "sha256": "bcfbc375c4399e9dbaa0d60dcbddd33d4a1d12e3822d965a12fbee70e6589cc1",
+    "sizeBytes": 48466497,
+    "changelog": "\u2022 Fixed versionCode matching so updates complete cleanly\n\u2022 Added splash loading screen & main menu hub\n\u2022 Updated app display names (Document Studio, Grid Pro, Vision Studio)",
     "minSdk": 26,
-    "updatedAt": "2026-12-03T05:15:00Z"
+    "updatedAt": "2026-12-07T08:00:00Z"
   },
   {
     "packageName": "com.mtrx.office.grid",
-    "name": "MTRX Grid Pro",
+    "name": "Grid Pro",
     "description": "High-performance financial modeling and intelligent data grid platform. Sub-millisecond calculation engine, complex formula parser, dynamic charting, and seamless CSV ledger import/export.",
     "shortDescription": "High-speed financial modeling & data grid",
     "iconUrl": "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog_assets/icons/grid_pro.png",
@@ -34,18 +34,18 @@
       "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog_assets/screenshots/grid_4.png"
     ],
     "category": "Productivity",
-    "versionName": "1.1.0",
-    "versionCode": 2,
-    "apkUrl": "https://github.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/releases/download/v1.1.0/MTRX-Grid-Pro-v1.1.0.apk",
-    "sha256": "7e839bdf9c82b6b08ec1787b0c9e5dc5904b391bda62442248d8a2508242bbe5",
-    "sizeBytes": 47777437,
-    "changelog": "\u2022 Rebuilt in Flutter with preserved Obsidian Gold UI\n\u2022 GitHub catalog sync & SHA-256 verified APK distribution",
+    "versionName": "1.2.0",
+    "versionCode": 3,
+    "apkUrl": "https://github.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/releases/download/v1.2.0/Grid-Pro-v1.2.0.apk",
+    "sha256": "221ea5edaf769f3ecaa9ab611581a7abe7615143d7dcc39112a91f36b6aacd42",
+    "sizeBytes": 48449589,
+    "changelog": "\u2022 Fixed versionCode matching so updates complete cleanly\n\u2022 Added splash loading screen & main menu hub\n\u2022 Updated app display names (Document Studio, Grid Pro, Vision Studio)",
     "minSdk": 26,
-    "updatedAt": "2026-12-03T05:15:00Z"
+    "updatedAt": "2026-12-07T08:00:00Z"
   },
   {
     "packageName": "com.mtrx.office.vision",
-    "name": "MTRX Vision Studio",
+    "name": "Vision Studio",
     "description": "Professional presentation design, visual communication, and storytelling platform. Direct in-slide canvas, motion sequencing timeline, boardroom presenter mode, and vector slide rendering.",
     "shortDescription": "Cinematic presentation design & visual storytelling",
     "iconUrl": "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog_assets/icons/vision_studio.png",
@@ -56,14 +56,14 @@
       "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog_assets/screenshots/vision_4.png"
     ],
     "category": "Creativity",
-    "versionName": "1.1.0",
-    "versionCode": 2,
-    "apkUrl": "https://github.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/releases/download/v1.1.0/MTRX-Vision-Studio-v1.1.0.apk",
-    "sha256": "3dca54354fc17e57e9067a6926f418d6fbf75905474e96edc0a026d9fc83eee1",
-    "sizeBytes": 48269073,
-    "changelog": "\u2022 Rebuilt in Flutter with preserved Obsidian Gold UI\n\u2022 GitHub catalog sync & SHA-256 verified APK distribution",
+    "versionName": "1.2.0",
+    "versionCode": 3,
+    "apkUrl": "https://github.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/releases/download/v1.2.0/Vision-Studio-v1.2.0.apk",
+    "sha256": "bf130461aff3041b00f6c036c4fe39bf85078851fb6a7216b5d70ad5851269a5",
+    "sizeBytes": 48466341,
+    "changelog": "\u2022 Fixed versionCode matching so updates complete cleanly\n\u2022 Added splash loading screen & main menu hub\n\u2022 Updated app display names (Document Studio, Grid Pro, Vision Studio)",
     "minSdk": 26,
-    "updatedAt": "2026-12-03T05:15:00Z"
+    "updatedAt": "2026-12-07T08:00:00Z"
   },
   {
     "packageName": "com.mtrx.store",
@@ -78,14 +78,14 @@
       "https://raw.githubusercontent.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/main/catalog_assets/screenshots/store_4.png"
     ],
     "category": "Utilities",
-    "versionName": "1.1.0",
-    "versionCode": 3,
-    "apkUrl": "https://github.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/releases/download/v1.1.0/MTRX-Store-v1.1.0.apk",
-    "sha256": "832469052ed8a0774db76cdbdce9e1ea39248bb97d9392ba2a43a9534660eb4d",
-    "sizeBytes": 51163460,
-    "changelog": "\u2022 Rebuilt in Flutter with preserved Obsidian Gold UI\n\u2022 GitHub catalog sync & SHA-256 verified APK distribution",
+    "versionName": "1.2.0",
+    "versionCode": 4,
+    "apkUrl": "https://github.com/MTRX-TECH/MTRX-Store-ANDROID-VERSION/releases/download/v1.2.0/MTRX-Store-v1.2.0.apk",
+    "sha256": "ced015a64781fcb991d21a49b09ee59b33202fba4a4673a6b2ba30bb6dd77ac5",
+    "sizeBytes": 51163060,
+    "changelog": "\u2022 Fixed versionCode matching so updates complete cleanly\n\u2022 Added splash loading screen & main menu hub\n\u2022 Updated app display names (Document Studio, Grid Pro, Vision Studio)",
     "minSdk": 26,
-    "updatedAt": "2026-12-03T05:15:00Z"
+    "updatedAt": "2026-12-07T08:00:00Z"
   },
   {
     "packageName": "com.mtrx.browser",
